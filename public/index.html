@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Krikbuzz Live</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#14483b">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--board:#14483b;--deep:#0c2f27;--chalk:#f7f5e9;--ink:#10231e;--mari:#ffb000;--ball:#c22f3d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#2a7a63,var(--board) 45%,var(--deep));background-attachment:fixed;color:var(--chalk);font:16px/1.45 Mukta,sans-serif;padding-bottom:5.5rem}
+main{max-width:30rem;margin:auto;padding:1rem}h1,h2,.tile,#match,#burst{font-family:'Alfa Slab One',serif;font-weight:400}
+h1{margin:0;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase}h1:before{content:"● ";color:var(--ball);animation:pulse 1.2s infinite}
+h2{font-size:1rem;margin:1.4rem 0 .5rem;border-bottom:3px double}#who{float:right;font-size:.85rem}#who a,#who button{color:var(--mari);background:none;border:0;padding:0;font:700 .85rem Mukta;cursor:pointer}
+#match{font-size:1.5rem;line-height:1.15;margin:.7rem 0 0}#match i{display:block;font:italic .9rem Mukta;color:var(--mari)}
+.plate{display:flex;gap:.5rem;align-items:flex-end;margin:.8rem 0 .3rem}.tile{background:var(--chalk);color:var(--ink);font-size:3.8rem;line-height:1.15;padding:0 .6rem;border-radius:4px;box-shadow:0 5px 0 var(--ink)}.tile.s{font-size:2.4rem}.tile.pop{animation:pop .35s}
+#meta{opacity:.85}#over{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0;min-height:2.6rem}#over b{width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid;display:grid;place-items:center;animation:pop .3s}
+#over .big{background:var(--mari);color:var(--ink);border-color:var(--ink)}#over .w{background:var(--ball)}
+#bubble{background:var(--chalk);color:var(--ink);border-radius:6px;padding:.9rem 1rem;box-shadow:0 5px 0 var(--ink);font-size:1.15rem;font-weight:700;min-height:4rem}#bubble small{display:block;font-weight:400;opacity:.6}
+#burst{position:fixed;inset:0;display:grid;place-items:center;font-size:20vw;pointer-events:none;opacity:0;color:var(--mari);text-shadow:0 6px 0 var(--ink)}#burst.go{animation:burst 1.2s}#burst.out{color:#fff;background:#c22f3d88}
+@keyframes burst{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:0;transform:scale(1.3)}}@keyframes pop{50%{transform:scale(1.15)}}@keyframes pulse{50%{opacity:.2}}
+ul,ol{padding:0;margin:0;list-style:none}#feed{max-height:18rem;overflow:auto}#feed li{padding:.45rem .2rem;border-bottom:1px dashed #fff4}#feed span{display:inline-block;min-width:2.2rem;font-weight:700;color:var(--mari)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.picks button{padding:1rem .3rem;font:1.3rem 'Alfa Slab One',serif}.picks small{display:block;font:.75rem Mukta}.picks .on{background:var(--chalk);box-shadow:0 0 0 3px var(--mari)}
+#board li{display:flex;gap:.6rem;padding:.55rem;background:#0003;border-radius:4px;margin-bottom:.4rem}#board em{margin-left:auto;font-style:normal;font-weight:700;color:var(--mari)}
+#chat{max-height:20rem;overflow:auto;display:flex;flex-direction:column;gap:.4rem}#chat li{background:#0004;padding:.4rem .7rem;border-radius:12px 12px 12px 2px;max-width:85%}#chat li b{display:block;font-size:.75rem;color:var(--mari)}#chat li.me{align-self:flex-end;background:var(--mari);color:var(--ink);border-radius:12px 12px 2px 12px}#chat li.me b{color:var(--ink)}
+.row{display:flex;gap:.4rem;margin-top:.6rem}input,button{font:inherit;padding:.6rem .8rem;border-radius:4px;border:2px solid var(--chalk)}input{flex:1;background:var(--chalk);color:var(--ink);min-width:0}
+button{background:var(--mari);color:var(--ink);font-weight:700;cursor:pointer}.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.chips button{background:none;color:var(--chalk);border-radius:99px;padding:.3rem .8rem}
+#ans{background:var(--chalk);color:var(--ink);border-radius:6px;padding:.9rem;min-height:3.5rem;margin-top:.6rem;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;background:none;color:var(--chalk);border:0;border-top:3px solid transparent;border-radius:0;padding:.8rem .2rem;font-size:.8rem}nav [aria-selected=true]{border-color:var(--mari);color:var(--mari)}
+#toast{position:fixed;left:1rem;right:1rem;bottom:4.5rem;background:var(--ball);padding:.7rem 1rem;border-radius:6px;font-weight:700;display:none;max-width:28rem;margin:auto}#toast.show{display:block}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+body{background:radial-gradient(ellipse at 12% -8%,#ffd97066,transparent 42%),radial-gradient(ellipse at 95% -8%,#ffffff40,transparent 38%),repeating-linear-gradient(90deg,#ffffff0b 0 3rem,transparent 3rem 6rem),linear-gradient(#1e6b57,#0c2f27);background-attachment:fixed;padding-bottom:2rem}
+body:before,body:after{content:"";position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
+body:before{width:92vmin;height:92vmin;border:3px dashed #ffffff26;border-radius:50%;box-shadow:inset 0 0 0 3.5vmin #ffffff06}body:after{width:9vmin;height:42vmin;background:#e6c88a1c;border:2px solid #ffffff1a}
+#top{display:flex;justify-content:space-between;align-items:center}h1.lg:before{content:none}
+.lg{font:2rem/1 'Alfa Slab One',serif;text-transform:none;letter-spacing:0;transform:rotate(-4deg);transform-origin:left;white-space:nowrap}
+.lg .k{color:var(--chalk);text-shadow:2px 3px 0 var(--ink)}.lg .b{color:var(--mari);text-shadow:2px 3px 0 var(--ink);font-style:italic}
+.lg .ball{display:inline-block;width:.8em;height:.8em;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ec5a68,var(--ball) 60%,#7d1622);margin-left:.08em;vertical-align:-.05em;position:relative;box-shadow:2px 3px 0 var(--ink)}
+.lg .ball:after{content:"";position:absolute;inset:.1em;border-radius:50%;border-top:2px dashed #fff;transform:rotate(-35deg) scaleX(.7)}
+.lg em{font:700 .55rem Mukta;letter-spacing:.15em;background:var(--ball);color:#fff;padding:.1rem .4rem;border-radius:3px;vertical-align:super;margin-left:.3rem;animation:pulse 1.4s infinite}
+#tools{display:flex;align-items:center;gap:.7rem}#who{float:none;font-size:1.5rem}#who a{text-decoration:none}
+#who button{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--mari);color:var(--ink);font:700 1rem Mukta;border:2px solid var(--ink)}
+#eyes{display:flex;gap:.2rem}#eyes i{width:1.9rem;height:1.9rem;background:#fff;border:2px solid var(--ink);border-radius:50%;position:relative;overflow:hidden;animation:blink 5s infinite}
+#eyes u{position:absolute;width:.8rem;height:.8rem;background:var(--ink);border-radius:50%;left:50%;top:50%;margin:-.4rem 0 0 -.4rem}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+nav{position:sticky;top:0;bottom:auto;left:auto;right:auto;z-index:5;margin:.8rem 0;border-radius:8px;overflow:hidden;padding:0;box-shadow:0 4px 0 #0008}nav button{border-top:0;border-bottom:3px solid transparent;padding:.5rem .2rem}#toast{bottom:1rem}
+#top{background:var(--ink);padding:.7rem 1rem;border-radius:8px;box-shadow:0 5px 0 #0008;margin-bottom:.9rem;border:2px solid #ffffff22}
+.lg{font-size:1.8rem;transform:rotate(-3deg)}#tools{gap:.8rem}
+#who{font-size:1.7rem}#who a,#who button{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--mari);border:2px solid var(--chalk);box-shadow:0 3px 0 #000a;font-size:1.7rem;line-height:1;cursor:pointer}
+#who button{font:700 1.3rem Mukta;color:var(--ink)}
+#top{flex-wrap:wrap;position:sticky;top:0;z-index:6}#top nav{flex-basis:100%;position:static;margin:.6rem 0 0;box-shadow:none;background:#ffffff14}
+#eyes{gap:.3rem}#eyes i{width:2.7rem;height:2.7rem}#eyes u{width:1.15rem;height:1.15rem;margin:-.575rem 0 0 -.575rem}
+#who a,#who button{width:3.5rem;height:3.5rem;font-size:2.1rem}#who button{font-size:1.6rem}
+#tools{margin-left:auto;flex-wrap:nowrap}#top h1{flex:0 1 auto}@media(max-width:28rem){.lg{font-size:1.3rem}.lg em{display:none}#eyes i{width:2.3rem;height:2.3rem}#eyes u{width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem}#who a,#who button{width:3.1rem;height:3.1rem;font-size:1.8rem}#tools{gap:.5rem}}
+.lg{font-size:2.4rem}#eyes i{width:2.2rem;height:2.2rem}#eyes u{width:.95rem;height:.95rem;margin:-.475rem 0 0 -.475rem}#who a,#who button{width:3rem;height:3rem;font-size:1.8rem}#who button{font-size:1.4rem}
+@media(max-width:28rem){.lg{font-size:1.75rem}#eyes i{width:2rem;height:2rem}#eyes u{width:.85rem;height:.85rem;margin:-.425rem 0 0 -.425rem}#who a,#who button{width:2.7rem;height:2.7rem;font-size:1.6rem}}
+#eyes i{width:1.9rem;height:1.9rem}#eyes u{width:.8rem;height:.8rem;margin:-.4rem 0 0 -.4rem}#who a,#who button{width:2.6rem;height:2.6rem;font-size:1.55rem}#who button{font-size:1.2rem}
+@media(max-width:28rem){#eyes i{width:1.7rem;height:1.7rem}#eyes u{width:.7rem;height:.7rem;margin:-.35rem 0 0 -.35rem}#who a,#who button{width:2.3rem;height:2.3rem;font-size:1.35rem}}
+#lc{margin-top:.2rem;color:var(--mari);font-size:1.15rem}
+.slash{font:3rem 'Alfa Slab One',serif;line-height:1.3;color:var(--mari);margin:0 -.1rem}#match span.bat{color:var(--mari)}
+#match span.bat:after{content:"🏏 BATTING";font:700 .65rem Mukta;letter-spacing:.1em;background:var(--ball);color:#fff;padding:.2rem .45rem;border-radius:3px;margin-left:.6rem;vertical-align:middle;white-space:nowrap}
+.slash{font-size:5.5rem;line-height:1;margin:0 -.2rem;align-self:center;transform:translateY(.1rem)}
+.tile,.tile.s{background:none;box-shadow:none;color:var(--chalk);padding:0;font-size:4.2rem;line-height:1.1;text-shadow:2px 3px 0 var(--ink)}.plate{align-items:center;gap:.3rem}.slash{font-size:4.2rem;line-height:1.1;margin:0;transform:none}
+body:before,body:after{content:none}body{background:linear-gradient(#0c2f27e0,#14483bcc 45%,#0c2f27ee),url(/bg-match.jpg) center top/cover;background-attachment:fixed}
+body{background:linear-gradient(#000b,#0006 40%,#000c),url(/bg-match.jpg) center top/cover;background-attachment:fixed}
+#sum{background:var(--chalk);color:var(--ink);border-radius:6px;padding:.8rem 1rem;margin:0 0 1rem;box-shadow:0 5px 0 var(--ink)}#sum h2{border:0;margin:0 0 .3rem;color:var(--ink)}#sum li{padding:.2rem 0}#sum li:before{content:'★ ';color:var(--ball)}
+#react{display:flex;gap:.4rem;margin:.8rem 0;flex-wrap:wrap}#react .r{background:#0004;color:#fff;font-size:1.3rem;padding:.3rem .7rem}#spk{margin-left:auto;font-size:.8rem;background:none;color:var(--chalk)}#mic{background:var(--chalk)}
+.fl{position:fixed;bottom:2rem;font-size:2rem;pointer-events:none;animation:rise 2.5s forwards;z-index:9}@keyframes rise{to{transform:translateY(-70vh);opacity:0}}
+#up{padding:0}#up li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .2rem;border-bottom:1px dashed #fff4}#up b{color:var(--mari)}#up span{font-size:.85rem;text-align:right}
+#wt table{width:100%;border-collapse:collapse}#wt th,#wt td{padding:.45rem .3rem;text-align:center;border-bottom:1px dashed #fff4}#wt th{color:var(--mari);font-size:.8rem}#wt td:first-child,#wt th:first-child{text-align:left;font-weight:700}#wt p{font-size:.85rem;opacity:.85}
+.rcard{background:var(--chalk);color:var(--ink);border-radius:6px;padding:.8rem 1rem;margin:0 0 1rem;box-shadow:0 5px 0 var(--ink)}.rcard h3{margin:0 0 .3rem;font:1rem 'Alfa Slab One',serif}.rcard ul{padding:0}.rcard li{padding:.2rem 0}.rcard li:before{content:'★ ';color:var(--ball)}#top nav button{font-size:.7rem;padding:.5rem .1rem}
+#sc{background:var(--chalk);color:var(--ink);border-radius:6px;padding:.3rem .9rem;margin:.8rem 0;box-shadow:0 5px 0 var(--ink)}#sc table{width:100%;border-collapse:collapse;margin:.3rem 0}#sc table+table{border-top:1px solid #0002;margin-top:.5rem;padding-top:.3rem}#sc th{color:#6b7280;font-weight:400;text-align:right;padding:.4rem .2rem}#sc td{text-align:right;padding:.4rem .2rem}#sc th:first-child,#sc td.nm{text-align:left}#sc td.nm{color:#1d4ed8;font-weight:700}#sc td.b{font-weight:700}
+</style>
+<main><header id="top"><a href="/" aria-label="Back to home" style="text-decoration:none"><h1 class="lg" aria-label="Krikbuzz Live"><span class="k">Krik</span><span class="b">buzz</span><span class="ball" aria-hidden="true"></span><em>LIVE</em></h1></a><div id="tools"><span id="eyes" aria-hidden="true"><i><u></u></i><i><u></u></i></span><span id="who"></span></div><nav role="tablist"><button role="tab" data-t="live" aria-selected="true">📣<br>Live</button><button role="tab" data-t="pred">🎯<br>Predict</button><button role="tab" data-t="chat">💬<br>Chat</button><button role="tab" data-t="ask">🧢<br>Ask</button><button role="tab" data-t="table" aria-selected="false">🏆<br>Table</button><button role="tab" data-t="recap" aria-selected="false">📰<br>Recap</button></nav></header><div id="match"><span id="t1">Mumbai Monsoon</span><i>vs</i><span id="t2">Delhi Dynamos</span></div><div id="status" role="status" style="font-size:.85rem">Connecting…</div>
+<div class="plate" aria-label="Score"><span class="tile" id="runs">–</span><span class="slash" aria-hidden="true">/</span><span class="tile s" id="wk">–</span></div><div id="meta">Waiting for the first ball…</div><div id="over" aria-label="This over"></div><div id="sc" aria-label="Batters and bowler"></div>
+<section id="p-live"><h2 id="lc">🎙️ Live Commentary</h2><div id="bubble" aria-live="polite">The commentary box is warming up…</div><div id="react" aria-label="Reactions"><button class="r">🔥</button><button class="r">👏</button><button class="r">😮</button><button class="r">😢</button><button id="spk" type="button">🔊 Read aloud: off</button></div><h2>Commentary history</h2><ul id="feed"></ul><h2>📅 Coming up next</h2><ul id="up"></ul></section>
+<section id="p-pred" hidden><h2>Call the next over</h2><p id="next">Waiting for the match…</p><div class="picks" id="picks"></div><h2>Leaderboard</h2><ol id="board"><li>No predictions scored yet. Be the first!</li></ol><p style="opacity:.7;font-size:.85rem">10 points for the right bucket, 3 for the next one.</p></section>
+<section id="p-chat" hidden><h2>Fan chat</h2><ul id="chat"><li>No messages yet. Say hello!</li></ul><form class="row" id="cf"><input id="ct" aria-label="Chat message" placeholder="Cheer, groan, gossip…" maxlength="200" required><button>Send</button></form></section>
+<section id="p-ask" hidden><h2>Ask the match</h2><div class="chips" id="chips"></div><form class="row" id="af"><input id="at" aria-label="Question" placeholder="Who is the top scorer?" maxlength="200" required><button type="button" id="mic" aria-label="Speak your question">🎤</button><button>Ask</button></form><div id="ans" aria-live="polite">Answers come only from this match's scorebook.</div></section><section id="p-table" hidden><h2>🏆 Who has won more?</h2><div id="wt"></div></section><section id="p-recap" hidden><h2>📰 AI match recaps</h2><div id="rc"></div></section></main>
+<div id="burst" aria-hidden="true"></div><div id="toast" role="alert"></div>
+<script>
+const $=id=>document.getElementById(id),api='/api/matches/demo/';
+let token=localStorage.token||'',user=JSON.parse(localStorage.user||'null'),seq=0,next,over='',picked='';
+const toast=(t,login)=>{const e=$('toast');e.textContent=login?t+' (tap to log in)':t;e.onclick=login?()=>location.href='/login':null;e.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',4000)};
+async function call(url,body){
+  try{const r=await fetch(url,body&&{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify(body)}),d=await r.json();if(!r.ok){toast(d.error,r.status===401);return}return d}
+  catch{toast('No network. Try again.')}
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));for(const t of['live','pred','chat','ask','table','recap'])$('p-'+t).hidden=t!==b.dataset.t;if(b.dataset.t==='pred')board();if(b.dataset.t==='table')loadTable();if(b.dataset.t==='recap')loadRecap()});
+const trim=(box)=>{while(box.children.length>40)box.firstChild.remove();box.scrollTop=box.scrollHeight};
+function msg(name,text){const c=$('chat');if(c.firstChild&&!c.firstChild.firstChild.tagName)c.textContent='';const e=document.createElement('li'),n=document.createElement('b');n.textContent=name;e.append(n,text);if(user&&name===user.name)e.className='me';c.append(e);trim(c)}
+const burst=(t,out)=>{const e=$('burst');e.textContent=t;e.className='';void e.offsetWidth;e.className='go'+(out?' out':'')};
+const setNext=n=>{const k=n.innings+':'+n.over;if(next&&k!==next.innings+':'+next.over){picked='';mark()}next=n;$('next').textContent=`Innings ${n.innings}, over ${n.over}: how many runs will it bring?`};
+const mark=()=>document.querySelectorAll('.picks button').forEach(b=>b.className=b.dataset.k===picked?'on':'');
+async function board(){const d=await call(api+'leaderboard');if(d?.leaderboard.length){$('board').textContent='';d.leaderboard.forEach((u,i)=>{const e=document.createElement('li'),p=document.createElement('em');p.textContent=u.points;e.append(['🥇','🥈','🥉'][i]||i+1+'.',' '+u.name,p);$('board').append(e)})}}
+function ball(b){
+  if(b.seq<=seq)return;seq=b.seq;if(b.card)showCard(b.card);
+  $('runs').textContent=b.score.runs;$('wk').textContent=b.score.wickets;[$('runs'),$('wk')].forEach(t=>{t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')});
+  const bt=b.innings%2?'t1':'t2';$('t1').className=bt==='t1'?'bat':'';$('t2').className=bt==='t2'?'bat':'';
+  $('meta').textContent=`${$(bt).textContent} batting · Innings ${b.innings} · ${b.score.overs} overs · run rate ${b.score.runRate}`;
+  if(over!==b.innings+':'+b.over){over=b.innings+':'+b.over;$('over').textContent='';board()}
+  const d=document.createElement('b');d.textContent=b.wicket?'W':b.extra?b.extra[0]+'+':b.runs;d.className=b.wicket?'w':b.runs>=4?'big':'';$('over').append(d);
+  const li=document.createElement('li'),sp=document.createElement('span');sp.textContent=b.score.overs;li.id='s'+b.seq;li.append(sp,b.commentary);$('feed').append(li);trim($('feed'));
+  $('bubble').textContent=b.commentary;const sm=document.createElement('small');sm.textContent=`${b.bowler} to ${b.batter} · ${b.score.overs}`;$('bubble').append(sm);$('bubble').dataset.seq=b.seq;
+  if(b.wicket)burst('WICKET!',1);else if(b.runs===6&&!b.extra){burst('SIX!');for(let i=0;i<14;i++)floatE('🎉')}else if(b.runs===4&&!b.extra)burst('FOUR!');
+  setNext(b.next);try{localStorage.last=JSON.stringify({r:b.score.runs,w:b.score.wickets,o:b.score.overs})}catch{}if(speakOn)speakText(b.commentary);
+}
+function connect(){
+  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?matchId=demo&since=${seq}`);
+  sock=ws;ws.onopen=()=>{online=true;stat()};
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='ball')ball(m);else if(m.type==='chat')msg(m.name,m.text);else if(m.type==='fans'){fansN=m.n;stat()}else if(m.type==='react')floatE(m.e);else if(m.type==='summary'){toast('📰 New AI recap is ready in the Recap tab');loadRecap();loadTable()}else if(m.type==='commentary'){const x=$('s'+m.seq);if(x)x.lastChild.textContent=m.text;if($('bubble').dataset.seq==m.seq)$('bubble').firstChild.textContent=m.text}};
+  ws.onclose=()=>{online=false;stat();setTimeout(connect,1500)};
+}
+[['0-5','quiet'],['6-10','steady'],['11+','fireworks']].forEach(([k,l])=>{const b=document.createElement('button');b.dataset.k=k;b.innerHTML=`${k}<small>${l}</small>`;b.onclick=async()=>{if(!next)return;if(await call(api+'predictions',{...next,bucket:k})){picked=k;mark();toast('Locked in: '+k+' runs')}};$('picks').append(b)});
+$('cf').onsubmit=async e=>{e.preventDefault();if(await call(api+'chat',{text:$('ct').value}))$('ct').value=''};
+async function ask(q,v){$('ans').textContent='Checking the scorebook…';const d=await call(api+'ask',{question:q});$('ans').textContent=d?.answer||'Log in to ask the match.';if(v&&d?.answer)speakText(d.answer)}
+$('af').onsubmit=e=>{e.preventDefault();ask($('at').value)};
+['Score?','Top scorer?','Most wickets?','Run rate?','How many sixes?','How many fours?'].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask(q);$('chips').append(b)});
+const w=$('who');if(user){const b=document.createElement('button');b.textContent=user.name[0].toUpperCase();b.title='Log out '+user.name;b.setAttribute('aria-label','Log out '+user.name);b.onclick=()=>{localStorage.clear();location.reload()};w.append(b)}else{w.innerHTML='<a href="/login" aria-label="Log in or sign up" title="Log in or sign up">👤</a>'}
+try{const L=JSON.parse(localStorage.last||'null');if(L){$('runs').textContent=L.r;$('wk').textContent=L.w;$('meta').textContent='Last known score · '+L.o+' overs'}}catch{}
+(async()=>{const d=await call('/api/matches');if(d){const[a,b]=d.matches[0].name.split(' v ');$('t1').textContent=a;$('t2').textContent=b;seq=Math.max(0,d.matches[0].lastSeq-30);setNext(d.matches[0].next);showUp(d.upcoming||[])}const c=await call(api+'chat');c?.messages.forEach(m=>msg(m.name,m.text));connect();const sm=await call(api+'summary');if(sm?.highlights)loadTable();loadRecap();const sc=await call(api+'scorecard');if(sc?.card)showCard(sc.card)})();
+const eyes=[...document.querySelectorAll('#eyes i')];
+function look(x,y){for(const e of eyes){const r=e.getBoundingClientRect(),dx=x-r.left-r.width/2,dy=y-r.top-r.height/2,a=Math.atan2(dy,dx),d=Math.min(11,Math.hypot(dx,dy)/4);e.firstChild.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`}}
+addEventListener('pointermove',e=>look(e.clientX,e.clientY));addEventListener('touchmove',e=>look(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+function showTable(d){const w=$('wt');w.textContent='';if(!d.results.length){w.textContent='No match has finished yet. A match is two innings, so the first result lands soon.';return}
+ const t=document.createElement('table'),hr=t.insertRow();['Team','P','W','L','T','Win%'].forEach(h=>{const c=document.createElement('th');c.textContent=h;hr.append(c)});
+ d.table.forEach((r,i)=>{const tr=t.insertRow();[(i===0&&r.won>d.table[1].won?'🏆 ':'')+r.team,r.played,r.won,r.lost,r.tied,r.winPct+'%'].forEach(v=>tr.insertCell().textContent=v)});
+ const p=document.createElement('p');p.textContent='Latest: '+d.results.map(x=>x.result+' ('+x.score+')').join(' · ');w.append(t,p)}
+async function loadTable(){const d=await call(api+'standings');if(d)showTable(d)}
+function recapCard(t,h){const c=document.createElement('div'),x=document.createElement('h3'),u=document.createElement('ul');c.className='rcard';x.textContent=t;h.forEach(s=>{const l=document.createElement('li');l.textContent=s;u.append(l)});c.append(x,u);return c}
+async function loadRecap(){const d=await call(api+'recaps'),w=$('rc');if(!d)return;w.textContent='';
+ d.matches.forEach(m=>w.append(recapCard('📰 Match '+m.match+' recap',m.highlights)));d.innings.forEach(i=>w.append(recapCard('🏁 Innings '+i.innings+' summary',i.highlights)));
+ if(!w.firstChild)w.textContent='AI recaps appear when an innings ends. The first one lands in about 5 minutes.'}
+function showCard(c){const w=$('sc');w.textContent='';if(!c)return;
+ const tb=(head,rows,bold)=>{const t=document.createElement('table'),hr=t.insertRow();head.forEach(h=>{const x=document.createElement('th');x.textContent=h;hr.append(x)});
+  rows.forEach(r=>{const tr=t.insertRow();r.forEach((v,i)=>{const td=tr.insertCell();td.textContent=v;td.className=i===0?'nm':i===bold?'b':''})});return t};
+ w.append(tb(['Batter','R','B','4s','6s','SR'],c.batters.map(b=>[b.name+(b.striker?' *':''),b.runs,b.balls,b.fours,b.sixes,b.sr.toFixed(2)]),1),
+  tb(['Bowler','O','M','R','W','ECO'],[[c.bowler.name+' *',c.bowler.overs,c.bowler.maidens,c.bowler.runs,c.bowler.wickets,c.bowler.eco.toFixed(2)]],4))}
+function when(iso){const t=new Date(iso),ms=t-Date.now(),h=Math.floor(ms/36e5);return t.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})+(ms>0?' · in '+(h>=24?Math.floor(h/24)+'d '+h%24+'h':h+'h'):'')}
+function showUp(list,id){const u=document.getElementById(id||'up');u.textContent='';list.forEach(m=>{const l=document.createElement('li'),n=document.createElement('b'),w=document.createElement('span');n.textContent=m.name.replace(' v ',' vs ');w.textContent=when(m.startsAt);l.append(n,w);u.append(l)});if(!list.length){u.textContent='No upcoming matches yet.'}}
+var sock,online=false,fansN=0,speakOn=false;
+function stat(){$('status').textContent=(online?'LIVE · connected':'Offline. Reconnecting…')+(fansN?` · 👥 ${fansN} watching`:'')}
+function floatE(e){const s=document.createElement('span');s.className='fl';s.textContent=e;s.style.left=Math.random()*90+'vw';document.body.append(s);setTimeout(()=>s.remove(),2600)}
+function speakText(t){if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+document.querySelectorAll('.r').forEach(b=>b.onclick=()=>{if(sock?.readyState===1)sock.send(JSON.stringify({type:'react',e:b.textContent}))});
+$('spk').onclick=()=>{speakOn=!speakOn;$('spk').textContent='🔊 Read aloud: '+(speakOn?'on':'off');if(!speakOn)speechSynthesis.cancel()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('mic').hidden=true;else $('mic').onclick=()=>{const r=new SR();r.lang='en-IN';r.onresult=e=>{const q=e.results[0][0].transcript;$('at').value=q;ask(q,true)};r.onerror=()=>toast('Could not hear you. Try again.');r.onend=()=>$('mic').textContent='🎤';$('mic').textContent='👂';r.start()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>

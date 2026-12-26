@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krikbuzz Live · Join the match</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#14483b">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffcc2e;--ink:#141414;--cream:#fff7dc;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.4 Archivo,Arial,sans-serif;padding-bottom:3.5rem;
+background:conic-gradient(from 190deg at 50% -12%,#fff8 0 7deg,#0000 7deg 24deg,#fff7 24deg 31deg,#0000 31deg 48deg,#fff8 48deg 55deg,#0000 55deg 72deg,#fff7 72deg 79deg,#0000 79deg),radial-gradient(#00000022 1.5px,#0000 1.7px) 0 0/14px 14px,var(--y);background-attachment:fixed}
+main{max-width:26rem;margin:auto;padding:1.1rem}
+.brand{display:flex;justify-content:space-between;align-items:center;font:1.1rem Anton,Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.brand b{background:var(--ink);color:var(--y);padding:.15rem .6rem;transform:rotate(-2deg)}.brand i{font:700 .75rem Archivo;background:var(--red);color:#fff;padding:.2rem .5rem;font-style:normal;animation:blink 1.4s infinite}
+.steps{display:flex;gap:.4rem;margin:.9rem 0 .2rem;font:700 .75rem Archivo;text-transform:uppercase}.steps span{border:2px solid var(--ink);padding:.15rem .6rem;border-radius:99px}.steps .on{background:var(--ink);color:var(--y)}
+h1{font:2.5rem/1.05 Anton,Impact,sans-serif;margin:.6rem 0 1rem;text-transform:uppercase;text-shadow:3px 3px 0 #fff8}
+h2{font:1.6rem Anton,Impact,sans-serif;margin:0 0 .6rem}
+.card{background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:1rem;margin-bottom:1.1rem}
+.meta{display:flex;justify-content:space-between;margin:.4rem 0 .9rem}.meta b{font-size:1.1rem}
+label{display:block;font-weight:700;margin-top:.5rem}input{width:100%;font:inherit;padding:.7rem;border:3px solid var(--ink);background:var(--cream);margin-top:.2rem}
+.btn,button{display:block;width:100%;font:700 1rem Archivo;padding:.9rem;border:3px solid var(--ink);cursor:pointer;text-align:center;text-decoration:none;color:var(--ink);background:var(--cream)}
+.red{background:var(--red);color:#fff}.blk{background:var(--ink);color:var(--y)}.btn:active,button:active{transform:translate(3px,3px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}#err{color:var(--red);font-weight:700;min-height:1.3rem;margin:.5rem 0 0}
+summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}summary b{font-weight:700}
+#ticker{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--y);font:1rem Anton,Impact,sans-serif;letter-spacing:.15em;overflow:hidden;white-space:nowrap;padding:.5rem 0}#ticker span{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}@keyframes blink{50%{opacity:.4}}:focus-visible{outline:3px solid var(--red);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{background:radial-gradient(#00000022 1.5px,#0000 1.7px) 0 0/14px 14px,linear-gradient(#ffcc2eeb,#ffcc2e99 45%,#ffcc2ed9),url(/bg-home.jpg) center/cover;background-attachment:fixed}
+body{background:linear-gradient(#000a,#0005 45%,#000b),url(/bg-home.jpg) center/cover;background-attachment:fixed}h1{color:#fff;text-shadow:3px 3px 0 #000}.steps span{border-color:#fff;color:#fff}.steps .on{background:#fff;color:var(--ink)}
+#up{list-style:none;margin:0;padding:0}#up li{display:flex;justify-content:space-between;gap:.6rem;padding:.55rem 0;border-bottom:2px dashed #14141455}#up li:last-child{border:0}#up span{font-size:.85rem;text-align:right}
+</style>
+<main><div class="brand"><b>Krikbuzz</b><i>● LIVE</i></div>
+<div class="steps"><span class="on">1 Join</span><span>2 Watch</span><span>3 Play</span></div>
+<h1>1. Join the match</h1>
+<section class="card" aria-label="Match"><h2 id="mn">Loading match…</h2><div class="meta"><span>Demo match, live now</span><b id="sc">–</b></div><a class="btn red" href="/match">Watch live</a></section>
+<section class="card" aria-label="Up next"><h2>Up next</h2><ul id="up"></ul></section>
+<section class="card" aria-label="Account"><div id="guest"><h2>Log in to predict and chat</h2>
+<form id="f"><div id="nmbox" hidden><label for="nm">Name</label><input id="nm" autocomplete="name"></div>
+<label for="em">Email</label><input id="em" type="email" autocomplete="email" required>
+<label for="pw">Password</label><input id="pw" type="password" minlength="6" autocomplete="current-password" required>
+<div class="two"><button class="blk">Log in</button><button type="button" id="su">Sign up</button></div><p id="err" role="alert"></p></form></div>
+<div id="in" hidden><h2>You're in, <span id="who"></span>!</h2><div class="two"><a class="btn red" href="/match">Go to match</a><button id="out" type="button">Log out</button></div></div></section>
+<details class="card" id="admin"><summary><span>Admins only</span><b>Simulator controls</b></summary><p id="adm"></p><button class="blk" id="bowl" hidden>Bowl one ball now</button></details></main>
+<div id="ticker" aria-hidden="true"><span>KRIKBUZZ LIVE ★ BALL BY BALL ★ PREDICT THE OVER ★ FAN CHAT ★ ASK THE MATCH ★ KRIKBUZZ LIVE ★ BALL BY BALL ★ PREDICT THE OVER ★ FAN CHAT ★ ASK THE MATCH ★ </span></div>
+<script>
+const $=id=>document.getElementById(id);let user=JSON.parse(localStorage.user||'null');
+const err=t=>$('err').textContent=t||'';
+function when(iso){const t=new Date(iso),ms=t-Date.now(),h=Math.floor(ms/36e5);return t.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'})+(ms>0?' · in '+(h>=24?Math.floor(h/24)+'d '+h%24+'h':h+'h'):'')}
+function showUp(list,id){const u=document.getElementById(id||'up');u.textContent='';list.forEach(m=>{const l=document.createElement('li'),n=document.createElement('b'),w=document.createElement('span');n.textContent=m.name.replace(' v ',' vs ');w.textContent=when(m.startsAt);l.append(n,w);u.append(l)});if(!list.length){u.textContent='No upcoming matches yet.'}}
+function paint(){$('guest').hidden=!!user;$('in').hidden=!user;if(user)$('who').textContent=user.name;const a=user?.role==='admin';$('bowl').hidden=!a;$('adm').textContent=a?'You can bowl a ball manually.':'Log in as an admin to use these.'}
+async function match(){try{const j=await(await fetch('/api/matches')).json(),d=j.matches[0];showUp(j.upcoming||[]);$('mn').textContent=d.name.replace(' v ',' VS ');$('sc').textContent=d.score?`${d.score.runs}/${d.score.wickets}`:'–'}catch{$('mn').textContent='Match unavailable. Retrying…'}}
+async function auth(kind){err();const b={email:$('em').value,password:$('pw').value};if(kind==='signup')b.name=$('nm').value;
+  try{const r=await fetch('/api/auth/'+kind,{method:'POST',body:JSON.stringify(b)}),d=await r.json();if(!r.ok)return err(d.error);localStorage.token=d.token;localStorage.user=JSON.stringify(d.user);user=d.user;paint()}catch{err('No network. Try again.')}}
+$('f').onsubmit=e=>{e.preventDefault();auth('login')};
+$('su').onclick=()=>{if($('nmbox').hidden){$('nmbox').hidden=false;$('nm').focus();err('Add your name, then tap Sign up again.');return}if(!$('nm').value.trim())return err('Please add your name.');if($('f').reportValidity())auth('signup')};
+$('out').onclick=()=>{localStorage.clear();user=null;paint()};
+$('bowl').onclick=async()=>{const r=await fetch('/api/matches/demo/simulate',{method:'POST',headers:{authorization:'Bearer '+localStorage.token},body:'{}'});$('adm').textContent=r.ok?'Ball bowled!':'Could not bowl. Log in again.';match()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+paint();match();setInterval(match,3000);
+</script>
